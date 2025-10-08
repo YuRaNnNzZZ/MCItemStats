@@ -1,0 +1,14 @@
+gui.mcitemstats.durability=耐久度: %1$d/%2$d
+gui.mcitemstats.protection=护甲值: %d
+
+gui.mcitemstats.harvestlevel=挖掘等级: %1$d (%2$s)
+gui.mcitemstats.harvestspeed=挖掘速度: %1$d (%2$s)
+
+gui.mcitemstats.food.heal=回复饥饿值: %d
+gui.mcitemstats.food.saturation=饱和度: %d
+gui.mcitemstats.food.potion=%1$s (%2$s, %3$d%%)
+
+gui.mcitemstats.bauble.slot=饰品 (%s)
+gui.mcitemstats.bauble.type.ring=戒指
+gui.mcitemstats.bauble.type.amulet=护身符
+gui.mcitemstats.bauble.type.belt=腰带
