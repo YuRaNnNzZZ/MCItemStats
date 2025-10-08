@@ -21,6 +21,7 @@ jobs:
       run: chmod +x gradlew
     - name: Build with Gradle
       run: ./gradlew SetupCIWorkspace build
+    - name: Upload Results
       uses: actions/upload-artifact@v3
       with:
         name: Package
