@@ -11,7 +11,7 @@ buildscript {
         }
     }
     dependencies {
-        classpath ('com.anatawa12.forge:ForgeGradle:1.2-1.0.+') {
+        classpath ('com.anatawa12.forge:ForgeGradle:1.2-1.1.+') {
             changing = true
         }
     }
@@ -37,12 +37,16 @@ minecraft {
 
 repositories {
     maven {
-        url = "https://maven.mcmoddev.com/"
+        name "GTNH Maven"
+        url "https://nexus.gtnewhorizons.com/repository/public/"
+        content {
+            includeGroup "com.azanor.baubles"
+        }
     }
 }
 
 dependencies {
-    compileOnly "com.azanor:Baubles:1.7.10-1.0.1.10"
+    compileOnly "com.azanor.baubles:Baubles:1.0.1.10"
 }
 
 processResources {
