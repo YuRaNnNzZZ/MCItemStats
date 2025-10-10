@@ -18,6 +18,8 @@ import ru.yurannnzzz.mcitemstats.util.BaublesUtil;
 import java.util.HashMap;
 import java.util.Map;
 
+import static ru.yurannnzzz.mcitemstats.config.ModConfig.CONFIG;
+
 @SideOnly(Side.CLIENT)
 public class ItemTooltipEventHandler {
     private final Map<ItemFood, PotionEffect> potionEffectCache = new HashMap<>();
@@ -36,9 +38,11 @@ public class ItemTooltipEventHandler {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public void handleItemTooltip(ItemTooltipEvent event) {
         ItemStack stack = event.itemStack;
+        if (stack == null) return;
+
         Item item = stack.getItem();
 
-        if (event.showAdvancedItemTooltips && stack.isItemDamaged()) {
+        if (CONFIG.showDurability && event.showAdvancedItemTooltips && stack.isItemDamaged()) {
             String origDurabilityLine = "Durability: " + (stack.getMaxDamage() - stack.getItemDamageForDisplay()) + " / " + stack.getMaxDamage();
 
             for (String line : event.toolTip) {
@@ -50,7 +54,7 @@ public class ItemTooltipEventHandler {
             }
         }
 
-        if (item instanceof ItemArmor) {
+        if (CONFIG.showArmorStats && item instanceof ItemArmor) {
             ItemArmor armor = (ItemArmor) item;
 
             int reduction = armor.getArmorMaterial().getDamageReductionAmount(armor.armorType);
@@ -60,18 +64,20 @@ public class ItemTooltipEventHandler {
             }
         }
 
-        for (String toolClass : item.getToolClasses(stack)) {
-            int harvestLevel = item.getHarvestLevel(stack, toolClass);
-            if (harvestLevel < 0) continue;
+        if (CONFIG.showToolStats) {
+            for (String toolClass : item.getToolClasses(stack)) {
+                int harvestLevel = item.getHarvestLevel(stack, toolClass);
+                if (harvestLevel < 0) continue;
 
-            event.toolTip.add(EnumChatFormatting.DARK_GREEN + StatCollector.translateToLocalFormatted("gui.mcitemstats.harvestlevel", harvestLevel, toolClass));
+                event.toolTip.add(EnumChatFormatting.DARK_GREEN + StatCollector.translateToLocalFormatted("gui.mcitemstats.harvestlevel", harvestLevel, toolClass));
 
-            if (toolClasses.containsKey(toolClass)) {
-                event.toolTip.add(EnumChatFormatting.DARK_GREEN + StatCollector.translateToLocalFormatted("gui.mcitemstats.harvestspeed", item.getDigSpeed(stack, toolClasses.get(toolClass), 0), toolClass));
+                if (toolClasses.containsKey(toolClass)) {
+                    event.toolTip.add(EnumChatFormatting.DARK_GREEN + StatCollector.translateToLocalFormatted("gui.mcitemstats.harvestspeed", item.getDigSpeed(stack, toolClasses.get(toolClass), 0), toolClass));
+                }
             }
         }
 
-        if (item instanceof ItemFood) {
+        if (CONFIG.showFoodStats && item instanceof ItemFood) {
             ItemFood food = (ItemFood) item;
 
             int healAmount = food.func_150905_g(stack);
@@ -85,7 +91,7 @@ public class ItemTooltipEventHandler {
                 }
             }
 
-            if (food.potionId > 0 && food.potionEffectProbability > 0.0F) {
+            if (CONFIG.showFoodEffects && food.potionId > 0 && food.potionEffectProbability > 0.0F) {
                 if (!potionEffectCache.containsKey(food)) {
                     potionEffectCache.put(food, new PotionEffect(food.potionId, food.potionDuration * 20, food.potionAmplifier));
                 }
@@ -101,7 +107,7 @@ public class ItemTooltipEventHandler {
             }
         }
 
-        if (baublesLoaded && BaublesUtil.isBauble(stack)) {
+        if (CONFIG.showBaubleSlot && baublesLoaded && BaublesUtil.isBauble(stack)) {
             String baubleSlot = BaublesUtil.getBaubleType(stack);
 
             if (baubleSlot != null) {
@@ -109,7 +115,7 @@ public class ItemTooltipEventHandler {
             }
         }
 
-        if (stack.isItemStackDamageable()) {
+        if (CONFIG.showDurability && stack.isItemStackDamageable()) {
             event.toolTip.add(EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted("gui.mcitemstats.durability", stack.getMaxDamage() - stack.getItemDamageForDisplay(), stack.getMaxDamage()));
         }
     }
