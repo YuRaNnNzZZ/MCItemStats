@@ -50,7 +50,7 @@ public class ModConfig {
         showArmorStats = config.getBoolean("showArmorStats", Configuration.CATEGORY_GENERAL, true, "Show armor stats");
         showToolStats = config.getBoolean("showToolStats", Configuration.CATEGORY_GENERAL, true, "Show tool stats (break speed, level)");
         showFoodStats = config.getBoolean("showFoodStats", Configuration.CATEGORY_GENERAL, true, "Show food stats");
-        showFoodEffects = config.getBoolean("showFoodEffects", Configuration.CATEGORY_GENERAL, true, "Show food effects (if food stats are enabled)");
+        showFoodEffects = config.getBoolean("showFoodEffects", Configuration.CATEGORY_GENERAL, true, "Show food effects");
         showBaubleSlot = config.getBoolean("showBaubleSlot", Configuration.CATEGORY_GENERAL, true, "Show Baubles slot (if installed)");
 
         if (config.hasChanged()) config.save();

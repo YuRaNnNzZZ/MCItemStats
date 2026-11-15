@@ -95,18 +95,21 @@ public class ItemTooltipEventHandler {
             }
         }
 
-        if (CONFIG.showFoodStats && item instanceof ItemFood) {
+        if (item instanceof ItemFood) {
             ItemFood food = (ItemFood) item;
 
-            int healAmount = food.func_150905_g(stack);
-            float saturationModifier = food.func_150906_h(stack);
+            if (CONFIG.showFoodStats) {
+                int healAmount = food.func_150905_g(stack);
+                float saturationModifier = food.func_150906_h(stack);
 
-            if (healAmount > 0) {
-                event.toolTip.add(EnumChatFormatting.DARK_GREEN + StatCollector.translateToLocalFormatted("gui.mcitemstats.food.heal", healAmount));
+                if (healAmount > 0) {
+                    event.toolTip.add(EnumChatFormatting.DARK_GREEN + StatCollector.translateToLocalFormatted("gui.mcitemstats.food.heal", healAmount));
 
-                if (saturationModifier > 0.0F) {
-                    event.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("gui.mcitemstats.food.saturation", String.format("%.1f", healAmount * saturationModifier * 2.0F)));
+                    if (saturationModifier > 0.0F) {
+                        event.toolTip.add(EnumChatFormatting.GOLD + StatCollector.translateToLocalFormatted("gui.mcitemstats.food.saturation", String.format("%.1f", healAmount * saturationModifier * 2.0F)));
+                    }
                 }
+
             }
 
             if (CONFIG.showFoodEffects && food.potionId > 0 && food.potionEffectProbability > 0.0F) {
